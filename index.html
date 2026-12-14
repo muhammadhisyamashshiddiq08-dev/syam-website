@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYAM — Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap');
+:root{--red:#c92e25;--ink:#28241f;--cream:#fff5dc;--paper:#fffaf0;--line:#342d26;--yellow:#ffd84b;--blue:#3978ed;--green:#20bd76;--muted:#8d8172}
+*{box-sizing:border-box}body{margin:0;background:#e9dfca;color:var(--ink);font-family:Nunito,Arial,sans-serif}
+.app{max-width:1120px;min-height:100vh;margin:auto;background:var(--cream);border-inline:1px solid #d4c7ad;position:relative;overflow:hidden}
+.top{height:62px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:3px solid #8e211c;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Paytone One';font-size:24px;letter-spacing:1px;text-shadow:2px 2px #74211c}.brandmark{width:36px;height:36px;border:2px solid #fff;border-radius:11px;display:grid;place-items:center;font-size:19px;background:#f4c847;color:#25211c;text-shadow:none}
+.top-actions{display:flex;gap:9px}.iconbtn{border:2px solid #8f241e;background:#e94a3e;color:white;border-radius:10px;width:36px;height:34px;font-weight:900;cursor:pointer;box-shadow:0 2px #7d211b}
+main{padding:20px 22px 90px;min-height:calc(100vh - 62px)}
+.hero{background:#292622;color:#fff4d8;border:3px solid var(--line);border-radius:18px;min-height:175px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:16px;box-shadow:4px 5px 0 #d4c49e}
+.hero:before,.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px dashed #b9a77e;border-radius:50%;opacity:.4}.hero:before{left:-100px;top:-100px}.hero:after{right:-110px;bottom:-130px}
+.hero-inner{text-align:center;z-index:1}.hero-logo{font-family:'Paytone One';font-size:clamp(38px,8vw,68px);color:#f4ce54;letter-spacing:4px;text-shadow:3px 4px #8c3429,-1px -1px white}.hero p{margin:3px 0 0;letter-spacing:3px;font-size:10px;color:#e9d9b5;font-weight:900}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff4d8;border:2px solid var(--line);border-radius:30px;padding:5px 12px;font-size:10px;font-weight:900}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}.section-head h2{font-family:'Paytone One';font-size:16px;margin:0}.tag{font-size:9px;background:#ffe16d;border:1.5px solid var(--line);border-radius:6px;padding:4px 8px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px;box-shadow:3px 4px 0 #d7c8a8;min-width:0}
+.card h3{font-size:13px;margin:0 0 5px;font-weight:900}.card p{font-size:10px;color:#776d60;margin:0 0 10px;line-height:1.45}
+.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.emoji{width:38px;height:38px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font-size:19px;background:#ffe69b}
+.btn{border:2px solid var(--line);border-radius:9px;padding:8px 12px;font:900 10px Nunito;cursor:pointer;background:var(--yellow);color:var(--ink);box-shadow:0 3px 0 var(--line);transition:.12s}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}.btn.blue{background:#8bb4ff}.btn.green{background:#8de0b5}.btn.red{background:#ff9b8e}.btn.dark{background:#39342f;color:white}
+.wide{grid-column:1/-1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:10px;background:#fff;border:2px solid var(--line);border-radius:11px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:9px;font-weight:900;color:#766b5b}
+.screen{display:none}.screen.active{display:block}.back{margin-bottom:12px}
+.option-list{display:grid;gap:10px}.option{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px}.option strong{font-size:12px}.option small{display:block;font-size:9px;color:#827666;margin-top:2px}
+.asset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.asset{background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px;min-height:112px}.asset .emoji{margin-bottom:8px}.asset b{display:block;font-size:12px}.asset small{font-size:9px;color:#887b6a}
+.setting{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #c9bda6;font-size:11px;font-weight:800}.switch{width:39px;height:22px;border:2px solid var(--line);border-radius:20px;background:#d7d0c3;position:relative}.switch:after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;background:white;border:1px solid var(--line);border-radius:50%}.switch.on{background:#75d9a3}.switch.on:after{left:18px}
+.bottom{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:min(1120px,100%);height:67px;background:#fff8e9;border-top:3px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:4px 8px;box-shadow:0 -4px 12px #3a2e2014}
+.nav{border:0;background:transparent;color:#766b5b;font:800 9px Nunito;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:55px}.nav i{font-style:normal;font-size:19px;width:32px;height:29px;display:grid;place-items:center;border-radius:9px}.nav.active{color:#29241e}.nav.active i{background:#ffda55;border:2px solid var(--line)}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#292622;color:white;border-radius:9px;padding:9px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+@media(min-width:760px){main{padding:26px 34px 100px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.asset-grid{grid-template-columns:repeat(3,1fr)}.hero{min-height:220px}.hero p{font-size:12px}.card{padding:17px}.bottom{height:74px}.nav{font-size:10px}.nav i{font-size:21px}}
+@media(max-width:390px){main{padding:14px 12px 88px}.top{padding:0 13px}.brand{font-size:21px}.grid{gap:9px}.card{padding:10px}.nav{min-width:45px;font-size:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="brandmark">☠</span> SYAM</div><div class="top-actions"><button class="iconbtn" onclick="toast('Notifikasi belum dihubungkan')">♧</button><button class="iconbtn" onclick="show('settings')">⚙</button><button class="iconbtn" onclick="toast('Profil pengguna')">●</button></div></header>
+<main>
+<section class="screen active" id="home">
+<div class="hero"><div class="hero-inner"><div class="hero-logo">SYAM</div><p>CREATIVE DIGITAL SPACE</p></div></div>
+<div class="stats"><div class="stat"><b>✦ 12</b><span>TOOLS</span></div><div class="stat"><b>◷ 24/7</b><span>ACCESS</span></div><div class="stat"><b>★ PRO</b><span>MEMBER</span></div></div>
+<div class="section-head"><h2>MENU UTAMA</h2><span class="tag">WELCOME BACK!</span></div>
+<div class="grid">
+<div class="card"><div class="cardtop"><span class="emoji">🟢</span><span class="tag">POPULAR</span></div><h3>Bug & Pairing</h3><p>Temukan tools dan menu pairing dalam satu tempat.</p><button class="btn green" onclick="show('bug')">BUKA MENU →</button></div>
+<div class="card"><div class="cardtop"><span class="emoji">🔴</span><span class="tag">TOOLS</span></div><h3>Menu Tools</h3><p>Kumpulan tools dengan tampilan yang mudah digunakan.</p><button class="btn red" onclick="show('tools')">LIHAT TOOLS →</button></div>
+<div class="card"><div class="cardtop"><span class="emoji">🔵</span><span class="tag">EXPLORE</span></div><h3>Assets & Resources</h3><p>Akses koleksi aset dan resource kreatif.</p><button class="btn blue" onclick="show('assets')">JELAJAHI →</button></div>
+<div class="card"><div class="cardtop"><span class="emoji">🟡</span></div><h3>Pengaturan</h3><p>Atur preferensi tampilan halaman.</p><button class="btn" onclick="show('settings')">PENGATURAN →</button></div>
+<div class="card wide"><div class="cardtop"><h3>INFORMASI TERBARU</h3><span class="tag">UPDATE</span></div><p>Selamat datang di halaman SYAM. Pilih menu yang ingin kamu buka melalui kartu menu di atas.</p></div>
+</div>
+</section>
+<section class="screen" id="bug">
+<button class="btn back" onclick="show('home')">← KEMBALI</button><div class="section-head"><h2>BUG & PAIRING</h2><span class="tag">MENU UTAMA</span></div>
+<div class="card"><div class="cardtop"><span class="emoji">🟢</span><span class="tag">TOOLS CENTER</span></div><h3>Pilih menu</h3><p>Ini merupakan contoh tampilan halaman. Fungsi asli belum dihubungkan.</p></div>
+<div class="option-list" style="margin-top:12px"><div class="option"><div><strong>Bug & Pairing</strong><small>Halaman tools</small></div><button class="btn green" onclick="toast('Contoh tampilan saja')">BUKA</button></div><div class="option"><div><strong>Chat Assistant</strong><small>Halaman bantuan</small></div><button class="btn blue" onclick="toast('Contoh tampilan saja')">BUKA</button></div></div>
+</section>
+<section class="screen" id="tools">
+<button class="btn back" onclick="show('home')">← KEMBALI</button><div class="section-head"><h2>PILIH TOOLS</h2><span class="tag">COLLECTION</span></div>
+<div class="option-list">
+<div class="option"><div><strong>🟥 Tools Red</strong><small>Utility tools</small></div><button class="btn red" onclick="toast('Preview tools')">PILIH</button></div>
+<div class="option"><div><strong>🟦 Tools Blue</strong><small>Creative tools</small></div><button class="btn blue" onclick="toast('Preview tools')">PILIH</button></div>
+<div class="option"><div><strong>🟩 Tools Green</strong><small>Daily tools</small></div><button class="btn green" onclick="toast('Preview tools')">PILIH</button></div>
+<div class="option"><div><strong>🟨 Tools Yellow</strong><small>Extra tools</small></div><button class="btn" onclick="toast('Preview tools')">PILIH</button></div>
+</div></section>
+<section class="screen" id="assets">
+<button class="btn back" onclick="show('home')">← KEMBALI</button><div class="section-head"><h2>ASSETS & RESOURCES</h2><span class="tag">LIBRARY</span></div>
+<div class="asset-grid">
+<div class="asset"><div class="emoji">🧩</div><b>Web Assets</b><small>Komponen dan elemen web</small></div><div class="asset"><div class="emoji">🎨</div><b>Design Resources</b><small>Inspirasi desain kreatif</small></div><div class="asset"><div class="emoji">🖼️</div><b>Background</b><small>Koleksi latar visual</small></div><div class="asset"><div class="emoji">✨</div><b>Effects</b><small>Efek dan dekorasi</small></div><div class="asset"><div class="emoji">🔤</div><b>Typography</b><small>Font dan tipografi</small></div><div class="asset"><div class="emoji">📦</div><b>Other Assets</b><small>Resource lainnya</small></div>
+</div></section>
+<section class="screen" id="settings">
+<button class="btn back" onclick="show('home')">← KEMBALI</button><div class="section-head"><h2>PENGATURAN</h2><span class="tag">PREFERENCES</span></div>
+<div class="card"><h3>Tampilan halaman</h3><div class="setting">Animasi antarmuka <span class="switch on" onclick="this.classList.toggle('on')"></span></div><div class="setting">Efek suara <span class="switch" onclick="this.classList.toggle('on')"></span></div><div class="setting">Mode ringkas <span class="switch" onclick="this.classList.toggle('on')"></span></div><div class="setting">Notifikasi <span class="switch on" onclick="this.classList.toggle('on')"></span></div></div>
+<div class="card" style="margin-top:12px"><h3>Tentang</h3><p>SYAM UI Preview · Frontend only · Versi 1.0</p></div>
+</section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-screen="home" onclick="show('home')"><i>⌂</i>HOME</button>
+<button class="nav" data-screen="bug" onclick="show('bug')"><i>◉</i>BUG</button>
+<button class="nav" data-screen="tools" onclick="show('tools')"><i>▦</i>TOOLS</button>
+<button class="nav" data-screen="assets" onclick="show('assets')"><i>▧</i>ASSETS</button>
+<button class="nav" data-screen="settings" onclick="show('settings')"><i>⚙</i>SETTING</button>
+</nav><div class="toast" id="toast"></div>
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'})}
+let timer;function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),1900)}
+</script>
+</body></html>
